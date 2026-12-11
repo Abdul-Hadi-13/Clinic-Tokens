@@ -17,7 +17,7 @@ function createClinic(options) {
   }
 
   // R1: book a token. Needs a name and a phone. Tokens start at 1 and go up by 1.
-  // R2: refuse if this phone already has a waiting token.
+  // R2: refuse if this phone already has a waiting token..
   function book(info) {
     var data = info || {};
     var name = String(data.name || "").trim();
@@ -56,13 +56,13 @@ function createClinic(options) {
 
   // R4: cancel only a waiting token. Cancelled tokens stay in the list (number never reused).
   function cancel(token) {
-    // Token may arrive as text from a button; convert to number.
+    // Token may arrive as text from a button; convert to number..
     var num = Number(token);
     var entry = tokens.find(function (t) {
       return t.token === num;
     });
 
-    // Refuse if missing or not waiting (includes called/cancelled).
+    // Refuse if missing or not waiting (includes called/cancelled)..
     if (!entry || entry.status !== "waiting") {
       return { ok: false, error: "Only a waiting token can be cancelled." };
     }

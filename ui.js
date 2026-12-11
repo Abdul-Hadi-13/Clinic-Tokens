@@ -19,6 +19,7 @@ function loadTokens() {
   }
 }
 
+
 // Save the current list after every accepted action (R7).
 function saveTokens() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(clinic.getTokens()));
@@ -27,7 +28,7 @@ function saveTokens() {
 // Create the clinic with saved tokens (R7).
 var clinic = createClinic({ tokens: loadTokens() });
 
-// Find the page elements we need.
+// Find the page elements we need..
 var nameInput = document.getElementById("name");
 var phoneInput = document.getElementById("phone");
 var bookBtn = document.getElementById("bookBtn");
