@@ -1,8 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Clinic Tokens</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic Tokens</title>
+  <style>
+    body { font: 16px Arial, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 14px; }
+    label { display: block; margin-top: 10px; }
+    input { font: inherit; padding: 6px; width: 100%; max-width: 320px; }
+    button { font: inherit; padding: 6px 10px; margin-top: 10px; }
+    #message { margin: 12px 0; padding: 8px; min-height: 20px; background: #f3f3f3; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #ccc; padding: 6px; text-align: left; }
+    .row-actions button { margin-top: 0; }
+  </style>
+</head>
 <body>
   <h1>Clinic Tokens</h1>
-  <p>Not built yet. Write the specs first.</p>
+
+  <!-- Booking form (R1) -->
+  <div>
+    <label for="name">Name</label>
+    <input id="name" type="text">
+
+    <label for="phone">Phone</label>
+    <input id="phone" type="text">
+
+    <div>
+      <button id="bookBtn" type="button">Book token</button>
+    </div>
+  </div>
+
+  <!-- Message area (R6) -->
+  <p id="message"></p>
+
+  <!-- Call next (R5) -->
+  <div>
+    <button id="callNextBtn" type="button">Call next</button>
+  </div>
+
+  <!-- Token list -->
+  <h2>Tokens</h2>
+  <div id="list"></div>
+
+  <!-- logic.js first, then ui.js (normal script tags) -->
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>
