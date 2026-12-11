@@ -25,7 +25,7 @@
 
 ## My rules (add 3 to 5 of your own)
 - Write rules about HOW AI should work, not new features.
-Build only what the client brief and spec.md say. Do not add extra features, buttons or fields. If you think something is missing, ask me first.
+- Build only what the client brief and spec.md say. Do not add extra features, buttons or fields. If you think something is missing, ask me first.
 - Start every task by saying which rule numbers (R1 to R7) it is for. End it by saying which test or manual check I should run, then stop.
 - Run tests.html after every change to logic.js. If a test fails, fix the app code, never the test. Never weaken or delete a test to make it pass.
 - Keep every change small and write simple code with short comments, so I can read and explain it. Do not rewrite files that already work.

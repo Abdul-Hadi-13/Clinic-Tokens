@@ -4,10 +4,10 @@
 (What problem does this solve, and for whom?)
 A small clinic has patients who crowd the desk and argue about their turn. This page gives each patient a token number and lets the desk staff call the next patient in a fair order. It is for the clinic staff at the desk, for one day only.
 ## Features
-- Book a token (name, phone)
-- Cancel a token
-- Call the next patient
-- Show all tokens with their status: waiting, called or cancelled
+- Book a token (name, phone).
+- Cancel a token.
+- Call the next patient.
+- Show all tokens with their status: waiting, called or cancelled.
 
 ## Rules
 (Use the same numbers as client-brief.md.)

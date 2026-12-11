@@ -1,6 +1,6 @@
 # tasks.md: small steps in order
 
-Do one task at a time. Stop after each task so I can check it. Tick the box only after the check passes.
+Do one task at a time. Stop after each task so I can check it. Tick the box only after the check passes..
 
 - [ ] Task 1 (R1): In logic.js, write `createClinic` with `book` and `getTokens`. A booking needs a name and a phone (spaces trimmed). Tokens start at 1 and go up by 1. Check: open tests.html; T1 and T2 pass. An empty name or phone is refused with a message.
 - [ ] Task 2 (R2): In `book`, refuse a phone number that already has a waiting token. Check: T3 passes. The tokens count stays at 1.

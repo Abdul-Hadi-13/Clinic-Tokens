@@ -4,9 +4,9 @@
 - index.html: the page. Has the booking form (name, phone), a message area, a "Call next" button, and the list of tokens. Loads the scripts with normal script tags, logic.js first, then ui.js.
 - logic.js: the rules only (R1 to R6). It never touches the page or localStorage. It only gets data in and gives answers back.
 - ui.js: new file. Connects the buttons to logic.js, shows the list and the messages, and saves and loads data with localStorage (R7).
-- tests.html, test-tool.js: given. Do not change.
+- tests.html, test-tool.js: given. Do not change
 - tests.js: given tests T1 to T8 must not change. My own tests go at the bottom.
-- spec.md, plan.md, tasks.md, AGENTS.md: the written plan.
+- spec.md, plan.md, tasks.md, AGENTS.md: the written plan
 
 ## Data
 - Each token is one object: `{ token: 1, name: "Ali", phone: "0300-1", status: "waiting" }`
@@ -16,7 +16,7 @@
 - The limit is 20 by default. It is not saved. Tests can set another limit with `createClinic({ limit: 3 })`.
 - localStorage (only in ui.js): one key, `clinicTokens`, holding the list as JSON.
 - On page load, ui.js reads the list and passes it to `createClinic({ tokens })`. After every accepted action, ui.js saves `getTokens()` again.
-- If the saved data is missing or broken, ui.js starts with an empty list.
+- If the saved data is missing or broken, ui.js starts with an empty list 
 
 ## Functions
 All in logic.js, inside `createClinic({ limit, tokens })`. Both options are optional.
