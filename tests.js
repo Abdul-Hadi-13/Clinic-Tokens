@@ -29,4 +29,80 @@ test("T8 (R6) Nobody waiting gives a clear message", () => {
 });
 
 // MY TESTS (write these after the client change)
-// test("T9 (R8) ...", () => { ... });
+test("T9 (R8) A phone with 11 digits starting with 03 is accepted", () => {
+  const c = createClinic({ checkFormat: true });
+  const r = c.book({ name: "Ali", phone: "03001234567" });
+  accepted(r);
+  equal(r.token, 1, "Token");
+});
+
+test("T10 (R8) A phone with 10 or 12 digits is refused", () => {
+  const c = createClinic({ checkFormat: true });
+  refused(c.book({ name: "Ali", phone: "0300123456" }));   // 10 digits
+  refused(c.book({ name: "Ali", phone: "030012345678" })); // 12 digits
+  equal(c.getTokens().length, 0, "Number of tokens");
+});
+
+test("T11 (R8) A phone that does not start with 03 is refused", () => {
+  const c = createClinic({ checkFormat: true });
+  refused(c.book({ name: "Ali", phone: "04001234567" }));
+  equal(c.getTokens().length, 0, "Number of tokens");
+});
+
+test("T12 (R9) Name must be letters and spaces only", () => {
+  const c = createClinic({ checkFormat: true });
+  const ok = c.book({ name: "Ali Khan", phone: "03001234567" });
+  accepted(ok);
+  const bad = c.book({ name: "Ali2", phone: "03001234568" });
+  refused(bad);
+  equal(c.getTokens().length, 1, "Number of tokens");
+});
+
+test("T13 (R10) Editing name is accepted and token/status stay the same", () => {
+  const c = createClinic({ checkFormat: true });
+  c.book({ name: "Ali", phone: "03001234567" });
+  const r = c.editToken(1, { name: "Ali Khan", phone: "03001234567" });
+  accepted(r);
+  const t = c.getTokens()[0];
+  equal(t.token, 1, "Token");
+  equal(t.status, "waiting", "Status");
+  equal(t.name, "Ali Khan", "Name");
+});
+
+test("T14 (R10, R2) Edit refuses duplicate waiting phone but allows keeping own phone", () => {
+  const c = createClinic({ checkFormat: true });
+  c.book({ name: "Ali", phone: "03001234567" });
+  c.book({ name: "Sara", phone: "03001234568" });
+  refused(c.editToken(2, { name: "Sara", phone: "03001234567" })); // other waiting phone
+  accepted(c.editToken(2, { name: "Sara", phone: "03001234568" })); // keep own phone
+  equal(c.getTokens()[1].phone, "03001234568", "Phone");
+});
+
+test("T15 (R11) Deleted token number is never reused", () => {
+  const c = createClinic({ checkFormat: true });
+  c.book({ name: "A", phone: "03000000001" });
+  c.book({ name: "B", phone: "03000000002" });
+  c.book({ name: "C", phone: "03000000003" });
+  accepted(c.deleteToken(3));
+  const r = c.book({ name: "D", phone: "03000000004" });
+  accepted(r);
+  equal(r.token, 4, "Token");
+});
+
+test("T16 (R11) clearAll empties list and restarts numbering at 1", () => {
+  const c = createClinic({ checkFormat: true });
+  c.book({ name: "A", phone: "03000000001" });
+  c.book({ name: "B", phone: "03000000002" });
+  accepted(c.clearAll());
+  equal(c.getTokens().length, 0, "Number of tokens");
+  const r = c.book({ name: "C", phone: "03000000003" });
+  accepted(r);
+  equal(r.token, 1, "Token");
+});
+
+test("T17 (R12) Booking saves bookedAt from now()", () => {
+  const fixed = new Date("2026-12-11T10:30:00.000Z");
+  const c = createClinic({ checkFormat: true, now: function () { return fixed; } });
+  c.book({ name: "Ali", phone: "03001234567" });
+  equal(c.getTokens()[0].bookedAt, "2026-12-11T10:30:00.000Z", "bookedAt");
+});

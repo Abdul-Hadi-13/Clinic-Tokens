@@ -5,20 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clinic-Tokens</title>
   <style>
-    body { font: 16px Arial, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 14px; }
+    body { font: 16px Arial, sans-serif; max-width: 900px; margin: 24px auto; padding: 0 14px; }
     label { display: block; margin-top: 10px; }
     input { font: inherit; padding: 6px; width: 100%; max-width: 320px; }
-    button { font: inherit; padding: 6px 10px; margin-top: 10px; }
+    button { font: inherit; padding: 6px 10px; margin-top: 10px; margin-right: 6px; }
     #message { margin: 12px 0; padding: 8px; min-height: 20px; background: #f3f3f3; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th, td { border: 1px solid #ccc; padding: 6px; text-align: left; }
-    .row-actions button { margin-top: 0; }
+    th, td { border: 1px solid #ccc; padding: 6px; text-align: left; vertical-align: top; }
+    .row-actions button { margin-top: 0; margin-bottom: 4px; }
+    #stopEditBtn { display: none; }
   </style>
 </head>
 <body>
   <h1>Clinic Tokens</h1>
 
-  <!-- Booking form (R1) -->
+  <!-- Booking / edit form (R1, R10) -->
   <div>
     <label for="name">Name</label>
     <input id="name" type="text">
@@ -28,15 +29,17 @@
 
     <div>
       <button id="bookBtn" type="button">Book token</button>
+      <button id="stopEditBtn" type="button">Stop editing</button>
     </div>
   </div>
 
   <!-- Message area (R6) -->
   <p id="message"></p>
 
-  <!-- Call next (R5) -->
+  <!-- Call next (R5) / delete all (R11) -->
   <div>
     <button id="callNextBtn" type="button">Call next</button>
+    <button id="clearAllBtn" type="button">Delete all history</button>
   </div>
 
   <!-- Token list -->
